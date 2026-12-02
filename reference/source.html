@@ -4,7 +4,6 @@
   Stack: Self-contained; no external libraries.
   Source: https://datapoems.io/clocks/ishihara/
   License: MIT
-  Author: Luke Steuber
 -->
 <html class="collection-export embed" lang="en"><head>
 <script>window.CLOCK_COLLECTION_EXPORT=true;</script>
@@ -83,7 +82,7 @@ button[aria-label*='clock gallery' i]{display:none!important}
     // rndColor (per-dot LAB jitter) are copied exactly so the figure/ground
     // pairs render in the same verified CIELAB color model. The fg/bg triples
     // below are the test's confusion-line pairs (protan/deutan/tritan): fg and
-    // bg share L and LR so there is no luminance leak — the figure separates
+    // bg share L and LR so there is no luminance leak; the figure separates
     // purely on chroma (a* for red-green, the Brettel line for tritan).
     // ---------------------------------------------------------------------
     function labToHex(L, a, b) {
@@ -155,7 +154,7 @@ button[aria-label*='clock gallery' i]{display:none!important}
     };
 
     // ---------------------------------------------------------------------
-    // createMask — ported from the test's createMask(size, plate). Renders the
+    // createMask: ported from the test's createMask(size, plate). Renders the
     // numeral with ctx.font='900 ...px Arial' + stroke/fillText to an offscreen
     // canvas and returns the raw pixel buffer. This makes the figure a SMOOTH
     // numeral (sampled per dot), never a blocky grid font.
@@ -177,7 +176,7 @@ button[aria-label*='clock gallery' i]{display:none!important}
     }
 
     // ---------------------------------------------------------------------
-    // poissonDiskSample — ported verbatim from the test. Organic varied-radius
+    // poissonDiskSample: ported verbatim from the test. Organic varied-radius
     // dot packing (Poisson disk), not a grid.
     // ---------------------------------------------------------------------
     function poissonDiskSample(pcx, pcy, plateR, minR, maxR, rng) {

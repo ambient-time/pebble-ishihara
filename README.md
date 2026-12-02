@@ -65,11 +65,16 @@ It writes reports and screenshots to `build/evidence/`, and checks rollovers,
 the minute redraw, a still plate between minutes, and the hands setting after
 a relaunch.
 
-`release/` holds the 0.1.0 and 0.1.1 watch packages and source archives. The
-screenshots in `evidence/` come from 0.1.1, which also ran on the
-black-and-white Pebble 2 and Pebble 2 Duo; 0.1.2 is color-only. Build logs in
-earlier commits and the release archives contain absolute paths from the
-original build machine.
+After building and capturing fresh emulator evidence for every target in
+`package.json`, run `make package` with the `pebble-tool` Python environment.
+It validates the package and evidence, stages versioned packages and source
+archives in `release/`, and checks the source archive with an independent
+build. Generated packages and raw logs are ignored; source archives exclude
+raw logs.
+
+The screenshots in `evidence/` come from 0.1.1, which also ran on the
+black-and-white Pebble 2 and Pebble 2 Duo; 0.1.2 is color-only. These captures
+do not validate 0.1.2.
 
 ## License
 

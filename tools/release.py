@@ -18,14 +18,14 @@ def main():
     archive=out/f'{slug}-{version}-source.zip'
     files=[ROOT/name for name in ['package.json','wscript','Makefile','README.md','LICENSE','.gitignore','.gitattributes']]
     for directory in ['src','resources','reference','test','tools','evidence']:
-        files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name not in ['independent-build.json','independent-build.log'])
+        files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.log','.pyc'] and p.name!='independent-build.json')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for file in sorted(files):z.write(file,file.relative_to(ROOT))
         assert z.testzip() is None
     with tempfile.TemporaryDirectory(prefix=slug+'-portable-') as temp:
         target=Path(temp)/slug;target.mkdir()
         with zipfile.ZipFile(archive) as z:z.extractall(target)
-        with (ROOT/'evidence/independent-build.log').open('w') as log:
+        with (ROOT/'build/independent-build.log').open('w') as log:
             subprocess.run(['make','test'],cwd=target,stdout=log,stderr=subprocess.STDOUT,check=True)
             cli=shutil.which('pebble') or str(Path.home()/'.local/bin/pebble')
             subprocess.run([cli,'build','--sdk','4.33.1'],cwd=target,stdout=log,stderr=subprocess.STDOUT,check=True)

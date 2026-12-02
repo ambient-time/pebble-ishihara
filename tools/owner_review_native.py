@@ -1,4 +1,4 @@
-"""Luke Steuber. Capture revision PBWs in fresh face-local native profiles.
+"""Capture revision PBWs in fresh face-local native profiles.
 
 Synthetic phone messages exercise layout and data states; no phone location is
 requested. This is emulator evidence, not physical-watch acceptance.

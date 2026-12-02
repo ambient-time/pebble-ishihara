@@ -1,10 +1,11 @@
 # Ishihara native evidence
 
-The PNGs show the face at native resolution on the named Pebble emulator.
-Each platform report ties screenshots and logs to the installed PBW's SHA-256.
-The validation summary lists the six targets. Native field signatures also
-check every raster position, shape flag, and quantized color against the
-source-verified host calculations.
+The PNGs show version 0.1.1 at native resolution on the named Pebble emulator.
+They do not validate the current 0.1.2 release, which supports four color
+platforms. Each platform report ties screenshots and captured app messages to
+the installed PBW's SHA-256. The validation summary lists the six 0.1.1 targets.
+Native field signatures also check every raster position, shape flag, and
+quantized color against the source-verified host calculations.
 
 The standard views cover 10:08, the next minute, 12:00, 03:15, and 18:30.
 Rollover views show the approach to noon and midnight, followed by the new
